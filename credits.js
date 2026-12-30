@@ -90,3 +90,28 @@
   document.addEventListener('DOMContentLoaded', function () { setTimeout(refresh, 600); });
   if (document.readyState !== 'loading') setTimeout(refresh, 600);
 })();
+
+/* Owner Pro + redesign loader. Owner status comes only from the backend balance response (Supabase-verified email server-side); this code never grants credits. */
+(function(){
+  var s=document.createElement('script');s.src='/redesign.js?v=20261230';s.defer=true;document.head.appendChild(s);
+  var API='https://clipforge-backend-pqnx.onrender.com';
+  function applyOwner(){
+    var pill=document.getElementById('clipora-credits');
+    if(pill){pill.textContent='∞ Owner Pro';pill.title='Owner Pro — unlimited credits, no deduction';pill.style.background='linear-gradient(92deg,#c6ff4a,#38e8ff)';pill.style.color='#071018';pill.style.fontWeight='950';}
+    document.querySelectorAll('ins.adsbygoogle,.adsbygoogle,[id*="promo" i],[class*="promo" i]').forEach(function(el){el.style.display='none'});
+    try{localStorage.setItem('clipora_owner_pro','1')}catch(e){}
+    document.body&&document.body.classList.add('clipora-owner');
+  }
+  function check(){
+    if(!window.CliporaCredits)return;
+    window.CliporaCredits.authHeaders().then(function(h){
+      if(!h.Authorization){try{localStorage.removeItem('clipora_owner_pro')}catch(e){}return;}
+      return fetch(API+'/api/credits/balance',{headers:h}).then(function(r){return r.ok?r.json():null}).then(function(j){
+        if(j&&(j.owner||j.unlimited)){window.CliporaCredits.state.owner=true;window.CliporaCredits.state.unlimited=true;window.CliporaCredits.state.plan='owner_pro';applyOwner();}
+        else{try{localStorage.removeItem('clipora_owner_pro')}catch(e){}}
+      });
+    }).catch(function(){});
+  }
+  document.addEventListener('clipora:auth',function(){setTimeout(check,800)});
+  setTimeout(check,1400);setInterval(check,15000);
+})();
