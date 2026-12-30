@@ -56,7 +56,7 @@
   controls.appendChild(select); controls.appendChild(authBtn);
   var modal = document.createElement('div'); modal.id = 'clipora-auth'; modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true');
   document.body.appendChild(modal);
-  var supabase = null, user = null, mode = 'login';
+  var supabase = null, user = null, mode = 'login', session = null;function notifyAuth(){ try{ document.dispatchEvent(new CustomEvent('clipora:auth',{detail:{user:user}})); }catch(e){} }
   function esc(s){ return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function renderBtn(){ authBtn.textContent = user ? (user.email || t('logout')) : t('login'); authBtn.title = user ? t('signedin')+' '+(user.email||'') : t('login'); select.setAttribute('aria-label', t('language')); }
   function msg(text, ok){ var m=document.getElementById('clipora-msg'); if(m){ m.textContent=text||''; m.className='clipora-msg'+(ok?' ok':''); } }
@@ -117,7 +117,7 @@
     s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
     s.onload = function(){
       supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-      supabase.auth.getSession().then(function(r){ user = r.data.session ? r.data.session.user : null; renderBtn(); });
+      supabase.auth.getSession().then(function(r){ user = r.data.session ? r.data.session.user : null; renderBtn(); notifyAuth(); });
       supabase.auth.onAuthStateChange(function(event, session){
         user = session ? session.user : null; renderBtn();
         if (event==='PASSWORD_RECOVERY'){ mode='recovery'; openModal(); }
