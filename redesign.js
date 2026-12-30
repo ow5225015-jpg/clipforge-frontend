@@ -51,3 +51,6 @@ ready(function(){
  document.querySelectorAll('.cp-reveal').forEach(function(el){io.observe(el)});
 });
 })();
+
+/* Ensure preview is visible even if reveal observer missed it. */
+setTimeout(function(){document.querySelectorAll('.cp-reveal').forEach(function(el){el.classList.add('in')})},900);
