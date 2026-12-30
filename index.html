@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClipForge - Free AI Video Clip Maker for Shorts, Reels and TikTok</title>
+<meta name="description" content="ClipForge turns one long video into vertical 9:16 clips with burned-in captions. Paste a video URL or upload a file, choose clips, and download ready-to-post shorts for free.">
+<!-- Google AdSense: paste your AdSense verification / ads script here after approval. Add ads.txt with your publisher ID. -->
+<style>
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f1220;color:#f4f5fb;line-height:1.6}
+header,main,footer{max-width:960px;margin:auto;padding:24px}
+nav a{color:#b9c2ff;margin-right:16px}h1{font-size:44px;line-height:1.1}.card{background:#1a1f38;padding:24px;border-radius:16px;margin:20px 0}
+label{display:block;margin:14px 0 4px}input,button{width:100%;padding:12px;border-radius:10px;border:1px solid #444;box-sizing:border-box;font-size:16px}
+button{background:#6d5cff;color:#fff;font-weight:700;cursor:pointer;border:0;margin-top:18px}.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:700px){.row{grid-template-columns:1fr}h1{font-size:34px}}a{color:#9db2ff}#status{white-space:pre-wrap;background:#11162c;padding:14px;border-radius:10px;min-height:24px}
+</style>
+</head>
+<body>
+<header><nav><a href="/">ClipForge</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<h1>Turn one long video into ready-to-post short clips.</h1>
+<p>ClipForge is a free AI clip maker for creators. Paste a public video URL or upload your own video, pick how many vertical clips you want, and ClipForge finds the strongest moments, crops them to 9:16, adds a hook and burned-in captions, and gives you downloadable MP4 files for YouTube Shorts, Instagram Reels and TikTok.</p></header>
+<main>
+<section class="card" aria-label="Create clips">
+<h2>Create your clips</h2>
+<p id="health">Checking the ClipForge engine...</p>
+<label for="url">Public video URL (YouTube, TikTok, Instagram, X, Twitch, Vimeo and more)</label>
+<input id="url" type="url" placeholder="https://www.youtube.com/watch?v=...">
+<label for="file">Or upload a video file instead</label>
+<input id="file" type="file" accept="video/*">
+<div class="row">
+<div><label for="clips">Number of clips</label><input id="clips" type="number" min="1" max="20" value="5"></div>
+<div><label for="hook">Hook text (optional)</label><input id="hook" placeholder="Watch till the end"></div>
+<div><label for="wm">Watermark (optional)</label><input id="wm" placeholder="@yourchannel"></div>
+</div>
+<button id="go">Make my clips - free</button>
+<p>Only submit videos you own or have permission to reuse. Processing can take a few minutes; the free server may need up to a minute to wake up.</p>
+<div id="status" role="status"></div><div id="out"></div>
+</section>
+<section id="how" class="card"><h2>How ClipForge works</h2>
+<ol><li><strong>Add a video.</strong> Paste a public link or upload a file from your device.</li>
+<li><strong>Choose your clips.</strong> Select 1 to 20 clips and add an optional hook and watermark.</li>
+<li><strong>AI finds the moments.</strong> ClipForge transcribes speech, scores segments, and picks the most engaging parts.</li>
+<li><strong>Download and post.</strong> Each result is a vertical 9:16 MP4 with captions burned in, ready for Shorts, Reels and TikTok.</li></ol>
+<h2>Why creators use short clips</h2>
+<p>Short vertical video is the fastest way for a new channel to be discovered. One podcast, stream, lesson or vlog can become a week of posts. Captions matter because most viewers start watching with the sound off, and a clear hook in the first two seconds decides whether they keep watching. ClipForge automates the repetitive editing - finding moments, reframing, captioning and exporting - so you can spend your time recording and publishing consistently.</p>
+<h2>Tips for better clips</h2>
+<ul><li>Use clear speech and minimal background music for the most accurate captions.</li><li>Write a short, specific hook that promises a payoff.</li><li>Post the strongest clip first and reply to early comments to build momentum.</li><li>Reuse one long video across several days instead of posting every clip at once.</li></ul></section>
+<section id="faq" class="card"><h2>Frequently asked questions</h2>
+<h3>Is ClipForge free?</h3><p>Yes. This public version is free to use and does not ask for a payment card.</p>
+<h3>Which platforms are the clips for?</h3><p>The exported 9:16 MP4 files suit YouTube Shorts, Instagram Reels, TikTok and other vertical feeds.</p>
+<h3>How long does processing take?</h3><p>It depends on video length and server load. Keep this tab open and watch the status box; download links appear here when clips are ready.</p>
+<h3>Can I use any video?</h3><p>Only use content you own or have the rights and permission to edit and republish.</p></section>
+</main>
+<footer><p>ClipForge - free AI video clip maker.</p><p><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Use</a> | <a href="about.html">About</a></p></footer>
+<script>
+const API='https://clipforge-backend-pqnx.onrender.com';
+const $=id=>document.getElementById(id),st=$('status'),out=$('out');
+fetch(API+'/health').then(r=>r.json()).then(d=>{$('health').textContent='Engine status: '+d.status}).catch(()=>{$('health').textContent='Engine is waking up - your first job may take a minute.'});
+async function poll(id){for(let i=0;i<120;i++){await new Promise(r=>setTimeout(r,5000));let r=await fetch(API+'/jobs/'+id),j=await r.json();st.textContent='Job '+id+': '+j.status+(j.error?' - '+j.error:'');if(j.status==='done'){out.innerHTML='';(j.clips||[]).forEach((c,n)=>{let a=document.createElement('a');a.href=API+'/jobs/'+id+'/clips/'+(n+1);a.textContent='Download clip '+(n+1)+' (score '+(c.score??'')+') '+(c.text||'');a.style.display='block';out.appendChild(a)});return}if(j.status==='failed')return}st.textContent+=' Still processing - check again later with job ID '+id}
+$('go').onclick=async()=>{out.innerHTML='';st.textContent='Submitting... (free server may wake slowly)';try{let r;const f=$('file').files[0];if(f){let fd=new FormData();fd.append('file',f);fd.append('clips',$('clips').value);fd.append('hook',$('hook').value);fd.append('watermark',$('wm').value);r=await fetch(API+'/jobs/upload',{method:'POST',body:fd})}else{let u=$('url').value.trim();if(!u){st.textContent='Paste a video URL or choose a file first.';return}r=await fetch(API+'/jobs/url',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u,clips:+$('clips').value,hook:$('hook').value,watermark:$('wm').value})})}let j=await r.json();if(!r.ok)throw new Error(j.detail||r.status);st.textContent='Job created: '+j.id+' - '+j.status;poll(j.id)}catch(e){st.textContent='Error: '+e.message+' Try again in a minute if the free server was asleep.'}};
+</script>
+</body></html>
