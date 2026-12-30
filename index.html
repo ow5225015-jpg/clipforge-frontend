@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClipForge - Free AI Video Clip Maker for Shorts, Reels and TikTok</title>
 <meta name="description" content="ClipForge turns one long video into vertical 9:16 clips with burned-in captions. Paste a video URL or upload a file, choose clips, and download ready-to-post shorts for free.">
-<meta name="theme-color" content="#0a0a12">
+<meta name="theme-color" content="#0a0a12"><link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="apple-touch-icon" href="/logo.svg">
 <!-- Google AdSense: paste your AdSense verification / ads script here after approval. Add ads.txt with your publisher ID. -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7478733281861835" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,7 +113,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:44px 0 36px;posi
 </head>
 <body>
 <div class="wrap">
-<nav><a class="logo" href="/"><span class="mark"></span>ClipForge</a><div class="links"><a href="#create">Create</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><a class="navcta" href="#create">Make clips — free</a></nav>
+<nav><a class="logo" href="/"><img class="mark" src="/logo.svg" alt="ClipForge logo" width="34" height="34">ClipForge</a><div class="links"><a href="#create">Create</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><a class="navcta" href="#create">Make clips — free</a></nav>
 <header class="hero">
 <div>
 <span class="eyebrow"><i></i> Free AI clip maker · No card needed</span>
@@ -134,7 +134,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:44px 0 36px;posi
 <main>
 <section id="create" class="reveal"><span class="kicker">The studio</span>
 <div class="panel" aria-label="Create clips">
-<div class="panelhead"><div><h2>Create your <em>clips</em></h2><p class="sub" style="margin:0">Drop in a link or a file. ClipForge does the watching, cutting and captioning.</p></div><p id="health">Checking the ClipForge engine…</p></div>
+<div class="panelhead"><div><h2>Create your <em>clips</em></h2><p class="sub" style="margin:0">Drop in a link or a file. ClipForge does the watching, cutting and captioning.</p></div><p id="health">Engine status: waking up…</p></div>
 <label for="url">Public video URL <span>— YouTube, TikTok, Instagram, X, Twitch, Vimeo and more</span></label>
 <input id="url" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
 <label for="file">Or upload a video file instead</label>
@@ -192,7 +192,7 @@ file.onchange=showFile;
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>{if(e.dataTransfer.files.length){file.files=e.dataTransfer.files;showFile()}});
 /* backend: health, submit, poll (unchanged endpoints) */
-fetch(API+'/health').then(r=>r.json()).then(d=>{$('health').textContent='Engine status: '+(d.ok?'online — ready when you are':'online')}).catch(()=>{$('health').textContent='Engine is waking up — your first job may take a minute.'});
+let healthTries=0;function checkHealth(){fetch(API+'/health').then(r=>r.json()).then(d=>{$('health').textContent='Engine status: '+(d.ok?'online — ready when you are':'waking up…');if(!d.ok&&++healthTries<24)setTimeout(checkHealth,5000)}).catch(()=>{$('health').textContent='Engine status: waking up — your first job may take a minute.';if(++healthTries<24)setTimeout(checkHealth,5000)})}checkHealth();
 function busy(on,label){go.disabled=on;bar.classList.toggle('on',on);go.innerHTML=label}
 async function poll(id){for(let i=0;i<120;i++){await new Promise(r=>setTimeout(r,5000));let r=await fetch(API+'/jobs/'+id),j=await r.json();st.textContent='Job '+id+': '+j.status+(j.error?' — '+j.error:'');if(j.status==='done'){busy(false,'✦&nbsp; Make more clips — free');out.innerHTML='';(j.clips||[]).forEach((c,n)=>{let a=document.createElement('a');a.className='clip';a.style.animationDelay=(n*0.09)+'s';a.href=API+'/jobs/'+id+'/clips/'+(n+1);let h=document.createElement('span');h.className='n';h.textContent='Clip '+(n+1)+(c.score!=null?' · score '+c.score:'');let t=document.createElement('span');t.className='t';t.textContent=c.text||'Your vertical clip is ready.';let d=document.createElement('span');d.className='d';d.textContent='Download MP4 ↓';a.append(h,t,d);out.appendChild(a)});if(!(j.clips||[]).length)st.textContent='Job done, but no clips were returned. Try a longer video with clear speech.';return}if(j.status==='failed'){busy(false,'✦&nbsp; Try again — free');return}}busy(false,'✦&nbsp; Make my clips — free');st.textContent+=' Still processing — check again later with job ID '+id}
 go.onclick=async()=>{out.innerHTML='';st.textContent='Submitting… (the free server may wake slowly)';busy(true,'Forging your clips…');try{let r;const f=file.files[0];if(f){let fd=new FormData();fd.append('file',f);fd.append('clips',clips.value);fd.append('hook',$('hook').value);fd.append('watermark',$('wm').value);r=await fetch(API+'/jobs/upload',{method:'POST',body:fd})}else{let u=$('url').value.trim();if(!u){st.textContent='Paste a video URL or choose a file first.';busy(false,'✦&nbsp; Make my clips — free');return}r=await fetch(API+'/jobs/url',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u,clips:+clips.value,hook:$('hook').value,watermark:$('wm').value})})}let j=await r.json();if(!r.ok)throw new Error(j.detail||r.status);st.textContent='Job created: '+j.id+' — '+j.status+'. Watching for your clips…';poll(j.id)}catch(e){busy(false,'✦&nbsp; Make my clips — free');st.textContent='Error: '+e.message+' Try again in a minute if the free server was asleep.'}};
