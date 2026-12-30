@@ -68,7 +68,7 @@
     } else {
       var signup = mode==='signup';
       modal.innerHTML = '<div class="clipora-card"><button class="clipora-x" aria-label="'+esc(t('close'))+'">&times;</button><h2>'+esc(signup?t('signup'):t('login'))+'</h2>'
-        + '<button class="clipora-btn clipora-google" id="clipora-google">G&nbsp;&nbsp;'+esc(t('google'))+'</button><div class="clipora-or">'+esc(t('or'))+'</div>'
+        + '<button class="clipora-btn clipora-google" id="clipora-google">G&nbsp;&nbsp;'+esc(t('google'))+'</button><button class="clipora-btn" id="clipora-github" style="background:#24292f">Continue with GitHub</button><div class="clipora-or">'+esc(t('or'))+'</div>'
         + '<form id="clipora-form">' + (signup?'<input id="clipora-name" autocomplete="name" placeholder="'+esc(t('name'))+'">':'')
         + '<input id="clipora-email" type="email" required autocomplete="email" placeholder="'+esc(t('email'))+'">'
         + '<input id="clipora-password" type="password" required minlength="8" autocomplete="'+(signup?'new-password':'current-password')+'" placeholder="'+esc(t('password'))+'">'
@@ -78,7 +78,7 @@
     }
     modal.querySelector('.clipora-x').onclick = closeModal;
     var form = document.getElementById('clipora-form'); if (form) form.onsubmit = onSubmit;
-    var g = document.getElementById('clipora-google'); if (g) g.onclick = onGoogle;
+    var g = document.getElementById('clipora-google'); if (g) g.onclick = function(){ onOAuth('google'); }; var gh = document.getElementById('clipora-github'); if (gh) gh.onclick = function(){ onOAuth('github'); };
     var sw = document.getElementById('clipora-switch'); if (sw) sw.onclick = function(){ mode = mode==='signup'?'login':'signup'; renderModal(); };
     var fg = document.getElementById('clipora-forgot'); if (fg) fg.onclick = onForgot;
     var lo = document.getElementById('clipora-logout'); if (lo) lo.onclick = onLogout;
@@ -90,8 +90,8 @@
   authBtn.onclick = openModal;
   select.onchange = function(){ lang = select.value; localStorage.setItem('clipora-lang', lang); translatePage(); renderBtn(); if(modal.classList.contains('open')) renderModal(); };
   function ready(){ if(!supabase){ msg(t('wait')); return false; } return true; }
-  function onGoogle(){ if(!ready())return; msg(t('wait'),true);
-    supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}})
+  function onOAuth(provider){ if(!ready())return; msg(t('wait'),true);
+    supabase.auth.signInWithOAuth({provider:provider,options:{redirectTo:location.origin+location.pathname}})
       .then(function(r){ if(r.error) msg(r.error.message); }); }
   function onSubmit(e){ e.preventDefault(); if(!ready())return; msg(t('wait'),true);
     var password = document.getElementById('clipora-password').value;
