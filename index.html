@@ -5,59 +5,196 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClipForge - Free AI Video Clip Maker for Shorts, Reels and TikTok</title>
 <meta name="description" content="ClipForge turns one long video into vertical 9:16 clips with burned-in captions. Paste a video URL or upload a file, choose clips, and download ready-to-post shorts for free.">
+<meta name="theme-color" content="#0a0a12">
 <!-- Google AdSense: paste your AdSense verification / ads script here after approval. Add ads.txt with your publisher ID. -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7478733281861835" crossorigin="anonymous"></script>
-  <style>
-body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f1220;color:#f4f5fb;line-height:1.6}
-header,main,footer{max-width:960px;margin:auto;padding:24px}
-nav a{color:#b9c2ff;margin-right:16px}h1{font-size:44px;line-height:1.1}.card{background:#1a1f38;padding:24px;border-radius:16px;margin:20px 0}
-label{display:block;margin:14px 0 4px}input,button{width:100%;padding:12px;border-radius:10px;border:1px solid #444;box-sizing:border-box;font-size:16px}
-button{background:#6d5cff;color:#fff;font-weight:700;cursor:pointer;border:0;margin-top:18px}.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-@media(max-width:700px){.row{grid-template-columns:1fr}h1{font-size:34px}}a{color:#9db2ff}#status{white-space:pre-wrap;background:#11162c;padding:14px;border-radius:10px;min-height:24px}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}::selection{background:#e8b25a;color:#171006}
+:root{--bg:#0a0a12;--ink:#f5f1e8;--mut:#a7a3b8;--line:rgba(245,241,232,.13);--gold:#e8b25a;--vio:#8b7cff;--rose:#e56b8c;--card:rgba(255,255,255,.045)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:0}
+body:before{background:radial-gradient(38% 30% at 82% 8%,rgba(139,124,255,.34),transparent 70%),radial-gradient(34% 28% at 8% 26%,rgba(232,178,90,.20),transparent 70%),radial-gradient(40% 34% at 55% 105%,rgba(229,107,140,.16),transparent 70%);animation:aurora 18s ease-in-out infinite alternate}
+body:after{opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes aurora{to{transform:translate(-3%,4%) rotate(4deg) scale(1.08)}}
+a{color:inherit}.wrap{position:relative;z-index:1;max-width:1220px;margin:auto;padding:0 28px}
+nav{position:sticky;top:16px;z-index:20;display:flex;align-items:center;gap:28px;margin-top:18px;padding:12px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(12,12,20,.68);backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em;text-decoration:none;font-size:19px;margin-right:auto}
+.mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--rose) 55%,var(--vio));box-shadow:0 8px 24px rgba(229,107,140,.45);animation:markPulse 4s ease-in-out infinite}
+.mark:before{content:"";border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+@keyframes markPulse{50%{transform:rotate(-6deg) scale(1.06)}}
+nav .links{display:flex;gap:26px}nav .links a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;position:relative}
+nav .links a:after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--gold);transition:.35s}nav .links a:hover{color:var(--ink)}nav .links a:hover:after{width:100%}
+.navcta{background:var(--ink);color:#111;padding:9px 17px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;transition:.3s}.navcta:hover{background:var(--gold);transform:translateY(-1px)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:84px 0 56px}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);background:rgba(255,255,255,.04)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#7ee2a8;box-shadow:0 0 0 0 rgba(126,226,168,.6);animation:ping 2s infinite}@keyframes ping{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-family:Fraunces,Georgia,serif;font-weight:420;font-size:clamp(48px,6.4vw,84px);line-height:.98;letter-spacing:-.025em;margin:26px 0 24px}
+h1 em{font-style:italic;background:linear-gradient(95deg,var(--gold),var(--rose) 52%,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{50%{background-position:100% 0}}
+.lede{color:var(--mut);font-size:18px;max-width:560px;margin:0 0 32px}.lede b{color:var(--ink);font-weight:600}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(95deg,var(--gold),var(--rose));color:#1a0e12;font-weight:800;padding:15px 26px;border-radius:999px;text-decoration:none;box-shadow:0 16px 40px rgba(229,107,140,.32);transition:.3s}.btn:hover{transform:translateY(-2px);box-shadow:0 22px 48px rgba(229,107,140,.42)}
+.ghost{color:var(--mut);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}.ghost:hover{color:var(--ink)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}.chip{border:1px solid var(--line);border-radius:14px;padding:10px 15px;background:var(--card);font-size:13px;color:var(--mut)}.chip b{display:block;color:var(--ink);font-size:17px;letter-spacing:-.01em}
+.stage{position:relative;height:560px;perspective:1200px}
+.phone{position:absolute;width:238px;aspect-ratio:9/16.4;border-radius:34px;padding:10px;background:linear-gradient(160deg,#2a2a3a,#101018);border:1px solid rgba(255,255,255,.18);box-shadow:0 44px 90px rgba(0,0,0,.55);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.phone .scr{position:relative;height:100%;border-radius:26px;overflow:hidden}
+.p1{left:6%;top:52px;transform:rotate(-7deg);animation:float1 7s ease-in-out infinite;z-index:1}
+.p2{left:34%;top:0;transform:rotate(2deg);animation:float2 8s ease-in-out infinite;z-index:3;width:262px}
+.p3{right:0;top:76px;transform:rotate(8deg);animation:float1 9s ease-in-out infinite reverse;z-index:2}
+@keyframes float1{50%{translate:0 -16px}}@keyframes float2{50%{translate:0 -22px}}
+.scene{position:absolute;inset:0}.s1{background:radial-gradient(90% 55% at 50% 18%,#ffd9a0,transparent 60%),linear-gradient(180deg,#7a4a6e,#241a3d 62%,#0e0c1c)}
+.s2{background:radial-gradient(80% 45% at 50% 12%,rgba(126,226,200,.75),transparent 62%),linear-gradient(180deg,#1d4e5e,#12233f 58%,#0b0d1d)}
+.s3{background:radial-gradient(85% 50% at 50% 16%,rgba(180,160,255,.85),transparent 60%),linear-gradient(180deg,#4a3670,#1c1838 60%,#0c0a1a)}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.72))}
+.sun{position:absolute;left:50%;top:17%;width:96px;height:96px;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,#fff6e0,#f2b25c 62%,transparent 72%);filter:blur(1px);animation:sunGlow 5s ease-in-out infinite}@keyframes sunGlow{50%{transform:scale(1.12);opacity:.85}}
+.hills{position:absolute;left:-20%;right:-20%;bottom:24%;height:130px;background:radial-gradient(60% 100% at 30% 100%,#17102b 62%,transparent 63%),radial-gradient(60% 100% at 78% 100%,#100b24 62%,transparent 63%)}
+.wave{position:absolute;left:16px;right:16px;top:38%;display:flex;gap:4px;align-items:center;height:74px}.wave i{flex:1;border-radius:99px;background:linear-gradient(180deg,#a8f0d4,#3fae8c);animation:eq 1.15s ease-in-out infinite alternate;min-height:8px}
+@keyframes eq{from{height:14%}to{height:96%}}
+.rings{position:absolute;left:50%;top:30%;translate:-50% -50%}.rings i{position:absolute;left:50%;top:50%;translate:-50% -50%;border:1px solid rgba(255,255,255,.4);border-radius:50%;animation:ring 4s linear infinite}.rings i:nth-child(1){width:70px;height:70px}.rings i:nth-child(2){width:130px;height:130px;animation-delay:1.3s}.rings i:nth-child(3){width:190px;height:190px;animation-delay:2.6s}@keyframes ring{from{opacity:.9;scale:.7}to{opacity:0;scale:1.25}}
+.hooktag{position:absolute;top:16px;left:14px;right:14px;z-index:2;font-family:Fraunces,serif;font-style:italic;font-size:19px;line-height:1.25;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.score{position:absolute;top:14px;right:12px;z-index:3;background:rgba(10,10,18,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em}.score b{color:var(--gold)}
+.caption{position:absolute;left:14px;right:14px;bottom:52px;z-index:2;text-align:center;font-weight:800;font-size:16px;line-height:1.35;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.caption span{background:rgba(0,0,0,.45);padding:2px 7px;border-radius:7px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.caption b{color:var(--gold)}
+.prog{position:absolute;left:14px;right:14px;bottom:22px;height:4px;border-radius:99px;background:rgba(255,255,255,.28);z-index:2;overflow:hidden}.prog i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--rose));animation:scrub 9s linear infinite}@keyframes scrub{from{width:4%}to{width:100%}}
+.play{position:absolute;left:50%;top:47%;translate:-50% -50%;z-index:2;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(8px);display:grid;place-items:center;animation:playPulse 3s ease-in-out infinite}.play:before{content:"";border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}@keyframes playPulse{50%{scale:1.09}}
+.floatcard{position:absolute;z-index:5;background:rgba(18,18,28,.82);border:1px solid var(--line);backdrop-filter:blur(14px);border-radius:16px;padding:12px 16px;font-size:13px;box-shadow:0 24px 50px rgba(0,0,0,.45);animation:float2 6s ease-in-out infinite}
+.fc1{left:-8px;bottom:66px}.fc2{right:2px;top:-14px;animation-delay:1.6s}.floatcard b{display:block;font-size:15px}.floatcard span{color:var(--mut)}
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:16px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:54px;width:max-content;animation:slide 30s linear infinite;color:var(--mut);font-family:Fraunces,serif;font-style:italic;font-size:19px;white-space:nowrap}.track b{color:var(--gold);font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:76px 0 8px}.kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h2{font-family:Fraunces,serif;font-weight:450;font-size:clamp(34px,4.4vw,54px);line-height:1.05;letter-spacing:-.02em;margin:14px 0 16px}h2 em{font-style:italic;color:var(--gold)}
+.sub{color:var(--mut);max-width:640px;margin:0 0 36px}
+.panel{position:relative;border:1px solid var(--line);border-radius:28px;padding:38px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 55%);backdrop-filter:blur(16px);box-shadow:0 40px 100px rgba(0,0,0,.45);overflow:hidden}
+.panel:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--rose),transparent);opacity:.8}
+.panelhead{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}.panel h2{margin-top:6px}
+#health{display:inline-flex;align-items:center;gap:9px;color:var(--mut);font-size:13px;border:1px solid var(--line);padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.25);margin:8px 0 0}
+#health:before{content:"";width:8px;height:8px;border-radius:50%;background:#7ee2a8;box-shadow:0 0 12px #7ee2a8;animation:ping 2s infinite}
+label{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;margin:24px 0 9px;color:#d8d3c8}label span{color:var(--mut);font-weight:500}
+input{width:100%;padding:16px 18px;border-radius:15px;border:1px solid var(--line);background:rgba(8,8,15,.62);color:var(--ink);font:16px Inter,sans-serif;outline:none;transition:.3s}
+input::placeholder{color:#6d6a80}input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,178,90,.16);transform:translateY(-1px)}
+.drop{border:1.5px dashed rgba(245,241,232,.28);border-radius:18px;padding:22px;text-align:center;color:var(--mut);transition:.3s;background:rgba(255,255,255,.025);cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--gold);background:rgba(232,178,90,.07);color:var(--ink)}
+.drop b{color:var(--ink)}.drop input{display:none}.drop .fname{color:var(--gold);font-weight:700;word-break:break-all}
+.row{display:grid;grid-template-columns:.7fr 1.15fr 1.15fr;gap:16px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:6px;padding:0;border:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--rose));margin-top:14px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--rose);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#go{position:relative;overflow:hidden;width:100%;margin-top:30px;padding:19px;border:0;border-radius:16px;background:linear-gradient(95deg,var(--gold),var(--rose) 60%,var(--vio));background-size:180% 100%;color:#fff;font:800 17px Inter,sans-serif;cursor:pointer;box-shadow:0 20px 46px rgba(229,107,140,.35);transition:.35s}
+#go:hover:not(:disabled){background-position:90% 0;transform:translateY(-2px)}#go:disabled{opacity:.65;cursor:wait}
+#go:after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:shine 3.6s ease-in-out infinite}@keyframes shine{55%,100%{left:125%}}
+.fine{color:var(--mut);font-size:13px;text-align:center;margin:16px 0 0}
+.bar{height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:24px;display:none}.bar.on{display:block}.bar i{display:block;height:100%;width:38%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--rose),var(--vio));animation:work 1.6s ease-in-out infinite}@keyframes work{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+#status{white-space:pre-wrap;margin-top:16px;padding:16px 18px;border-radius:15px;background:rgba(0,0,0,.38);border:1px solid var(--line);color:#cfc9ba;font-size:14px;min-height:24px}#status:empty{display:none}
+#out{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:18px}
+.clip{display:block;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:20px;background:linear-gradient(165deg,rgba(232,178,90,.13),rgba(139,124,255,.10));transition:.3s;animation:rise .6s both}.clip:hover{transform:translateY(-4px);border-color:var(--gold)}
+.clip .n{font-family:Fraunces,serif;font-style:italic;font-size:24px}.clip .t{color:var(--mut);font-size:13px;display:block;margin:8px 0 14px;max-height:62px;overflow:hidden}.clip .d{font-weight:800;color:var(--gold);font-size:14px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{border:1px solid var(--line);border-radius:22px;padding:28px 24px;background:var(--card);transition:.35s;position:relative;overflow:hidden}
+.step:hover{transform:translateY(-6px);border-color:rgba(232,178,90,.55);background:rgba(232,178,90,.06)}
+.step .num{font-family:Fraunces,serif;font-style:italic;font-size:44px;color:transparent;-webkit-text-stroke:1px var(--gold);line-height:1}
+.step h3{margin:18px 0 8px;font-size:17px}.step p{color:var(--mut);font-size:14px;margin:0}
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.box{border:1px solid var(--line);border-radius:24px;padding:34px;background:var(--card)}.box p{color:var(--mut)}.box h2{font-size:34px}
+.box ul{list-style:none;padding:0;margin:0}.box li{padding:13px 0 13px 30px;border-bottom:1px solid var(--line);color:var(--mut);position:relative}.box li:last-child{border:0}.box li:before{content:"✦";position:absolute;left:2px;color:var(--gold)}
+details{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:12px;overflow:hidden;transition:.3s}details[open]{border-color:rgba(232,178,90,.5)}
+summary{cursor:pointer;list-style:none;padding:20px 24px;font-weight:700;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--gold);font-size:22px;line-height:1;transition:.3s}details[open] summary:after{transform:rotate(45deg)}
+details p{margin:0;padding:0 24px 22px;color:var(--mut)}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:44px 0 36px;position:relative;z-index:1}
+.bigword{font-family:Fraunces,serif;font-size:clamp(56px,10vw,138px);line-height:.95;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(245,241,232,.28);text-align:center;user-select:none}
+.footrow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:14px;margin-top:30px}.footrow a{color:var(--mut);text-decoration:none;margin-left:20px}.footrow a:hover{color:var(--gold)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(max-width:980px){.hero{grid-template-columns:1fr;padding-top:56px}.stage{max-width:560px;margin:auto;width:100%}.steps{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}nav .links{display:none}}
+@media(max-width:620px){.wrap{padding:0 18px}.stage{height:470px}.phone{width:178px}.p2{width:196px;left:29%}.p1{left:0}.panel{padding:26px 20px}.row{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.fc1{display:none}h1{font-size:47px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header><nav><a href="/">ClipForge</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
-<h1>Turn one long video into ready-to-post short clips.</h1>
-<p>ClipForge is a free AI clip maker for creators. Paste a public video URL or upload your own video, pick how many vertical clips you want, and ClipForge finds the strongest moments, crops them to 9:16, adds a hook and burned-in captions, and gives you downloadable MP4 files for YouTube Shorts, Instagram Reels and TikTok.</p></header>
-<main>
-<section class="card" aria-label="Create clips">
-<h2>Create your clips</h2>
-<p id="health">Checking the ClipForge engine...</p>
-<label for="url">Public video URL (YouTube, TikTok, Instagram, X, Twitch, Vimeo and more)</label>
-<input id="url" type="url" placeholder="https://www.youtube.com/watch?v=...">
-<label for="file">Or upload a video file instead</label>
-<input id="file" type="file" accept="video/*">
-<div class="row">
-<div><label for="clips">Number of clips</label><input id="clips" type="number" min="1" max="20" value="5"></div>
-<div><label for="hook">Hook text (optional)</label><input id="hook" placeholder="Watch till the end"></div>
-<div><label for="wm">Watermark (optional)</label><input id="wm" placeholder="@yourchannel"></div>
+<div class="wrap">
+<nav><a class="logo" href="/"><span class="mark"></span>ClipForge</a><div class="links"><a href="#create">Create</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div><a class="navcta" href="#create">Make clips — free</a></nav>
+<header class="hero">
+<div>
+<span class="eyebrow"><i></i> Free AI clip maker · No card needed</span>
+<h1>Turn one long video into <em>ready-to-post</em> short clips.</h1>
+<p class="lede">ClipForge is a free AI clip maker for creators. Paste a public video URL or upload your own video, pick how many vertical clips you want, and ClipForge <b>finds the strongest moments</b>, crops them to 9:16, adds a hook and burned-in captions, and gives you downloadable MP4 files for YouTube Shorts, Instagram Reels and TikTok.</p>
+<div class="ctas"><a class="btn" href="#create">Create my clips →</a><a class="ghost" href="#how">See how it works</a></div>
+<div class="chips"><div class="chip"><b>9:16</b>Vertical MP4 export</div><div class="chip"><b>1–20</b>Clips per video</div><div class="chip"><b>Captions</b>Burned in, sound-off ready</div><div class="chip"><b>$0</b>Free to start</div></div>
 </div>
-<button id="go">Make my clips - free</button>
-<p>Only submit videos you own or have permission to reuse. Processing can take a few minutes; the free server may need up to a minute to wake up.</p>
-<div id="status" role="status"></div><div id="out"></div>
+<div class="stage" id="stage" aria-hidden="true">
+<div class="phone p1"><div class="scr"><div class="scene s1"></div><div class="sun"></div><div class="hills"></div><div class="hooktag">“Nobody tells you this part…”</div><div class="caption"><span>the moment <b>everything</b> changed</span></div><div class="prog"><i></i></div></div></div>
+<div class="phone p2"><div class="scr"><div class="scene s2"></div><div class="wave" id="wave"></div><div class="play"></div><div class="score">AI SCORE <b>94</b></div><div class="caption"><span>watch till the <b>end</b> 👀</span></div><div class="prog"><i style="animation-delay:-3s"></i></div></div></div>
+<div class="phone p3"><div class="scr"><div class="scene s3"></div><div class="rings"><i></i><i></i><i></i></div><div class="hooktag">“Here’s the exact playbook”</div><div class="caption"><span>step one: <b>post daily</b></span></div><div class="prog"><i style="animation-delay:-6s"></i></div></div></div>
+<div class="floatcard fc1"><b>✦ Strongest moments found</b><span>Speech transcribed &amp; segments scored</span></div>
+<div class="floatcard fc2"><b>9:16 · MP4</b><span>Shorts · Reels · TikTok ready</span></div>
+</div>
+</header>
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+<main>
+<section id="create" class="reveal"><span class="kicker">The studio</span>
+<div class="panel" aria-label="Create clips">
+<div class="panelhead"><div><h2>Create your <em>clips</em></h2><p class="sub" style="margin:0">Drop in a link or a file. ClipForge does the watching, cutting and captioning.</p></div><p id="health">Checking the ClipForge engine…</p></div>
+<label for="url">Public video URL <span>— YouTube, TikTok, Instagram, X, Twitch, Vimeo and more</span></label>
+<input id="url" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+<label for="file">Or upload a video file instead</label>
+<label class="drop" id="drop" for="file" style="margin:0"><b>Drop a video here</b> or click to browse<br><span class="fname" id="fname">MP4, MOV, WebM — straight from your device</span><input id="file" type="file" accept="video/*"></label>
+<div class="row">
+<div><label for="clips">Number of clips <span>(1–20)</span></label><input id="clips" type="number" min="1" max="20" value="5"><input id="clipsRange" type="range" min="1" max="20" value="5" aria-label="Number of clips slider"></div>
+<div><label for="hook">Hook text <span>(optional)</span></label><input id="hook" placeholder="Watch till the end"></div>
+<div><label for="wm">Watermark <span>(optional)</span></label><input id="wm" placeholder="@yourchannel"></div>
+</div>
+<button id="go">✦&nbsp; Make my clips — free</button>
+<p class="fine">Only submit videos you own or have permission to reuse. Processing can take a few minutes; the free server may need up to a minute to wake up.</p>
+<div class="bar" id="bar"><i></i></div><div id="status" role="status"></div><div id="out"></div>
+</div></section>
+<section id="how" class="reveal"><span class="kicker">The process</span><h2>How ClipForge <em>works</em></h2><p class="sub">Four steps between a long recording and a week of posts.</p>
+<div class="steps">
+<div class="step"><div class="num">01</div><h3>Add a video</h3><p>Paste a public link or upload a file from your device.</p></div>
+<div class="step"><div class="num">02</div><h3>Choose your clips</h3><p>Select 1 to 20 clips and add an optional hook and watermark.</p></div>
+<div class="step"><div class="num">03</div><h3>AI finds the moments</h3><p>ClipForge transcribes speech, scores segments, and picks the most engaging parts.</p></div>
+<div class="step"><div class="num">04</div><h3>Download and post</h3><p>Each result is a vertical 9:16 MP4 with captions burned in, ready for Shorts, Reels and TikTok.</p></div>
+</div></section>
+<section class="reveal"><div class="split">
+<div class="box"><span class="kicker">Why short clips</span><h2>Why creators use <em>short clips</em></h2><p>Short vertical video is the fastest way for a new channel to be discovered. One podcast, stream, lesson or vlog can become a week of posts. Captions matter because most viewers start watching with the sound off, and a clear hook in the first two seconds decides whether they keep watching. ClipForge automates the repetitive editing — finding moments, reframing, captioning and exporting — so you can spend your time recording and publishing consistently.</p></div>
+<div class="box"><span class="kicker">Craft notes</span><h2>Tips for <em>better clips</em></h2><ul><li>Use clear speech and minimal background music for the most accurate captions.</li><li>Write a short, specific hook that promises a payoff.</li><li>Post the strongest clip first and reply to early comments to build momentum.</li><li>Reuse one long video across several days instead of posting every clip at once.</li></ul></div>
+</div></section>
+<section id="faq" class="reveal"><span class="kicker">Questions</span><h2>Frequently asked <em>questions</em></h2>
+<details open><summary>Is ClipForge free?</summary><p>Yes. This public version is free to use and does not ask for a payment card.</p></details>
+<details><summary>Which platforms are the clips for?</summary><p>The exported 9:16 MP4 files suit YouTube Shorts, Instagram Reels, TikTok and other vertical feeds.</p></details>
+<details><summary>How long does processing take?</summary><p>It depends on video length and server load. Keep this tab open and watch the status box; download links appear here when clips are ready.</p></details>
+<details><summary>Can I use any video?</summary><p>Only use content you own or have the rights and permission to edit and republish.</p></details>
 </section>
-<section id="how" class="card"><h2>How ClipForge works</h2>
-<ol><li><strong>Add a video.</strong> Paste a public link or upload a file from your device.</li>
-<li><strong>Choose your clips.</strong> Select 1 to 20 clips and add an optional hook and watermark.</li>
-<li><strong>AI finds the moments.</strong> ClipForge transcribes speech, scores segments, and picks the most engaging parts.</li>
-<li><strong>Download and post.</strong> Each result is a vertical 9:16 MP4 with captions burned in, ready for Shorts, Reels and TikTok.</li></ol>
-<h2>Why creators use short clips</h2>
-<p>Short vertical video is the fastest way for a new channel to be discovered. One podcast, stream, lesson or vlog can become a week of posts. Captions matter because most viewers start watching with the sound off, and a clear hook in the first two seconds decides whether they keep watching. ClipForge automates the repetitive editing - finding moments, reframing, captioning and exporting - so you can spend your time recording and publishing consistently.</p>
-<h2>Tips for better clips</h2>
-<ul><li>Use clear speech and minimal background music for the most accurate captions.</li><li>Write a short, specific hook that promises a payoff.</li><li>Post the strongest clip first and reply to early comments to build momentum.</li><li>Reuse one long video across several days instead of posting every clip at once.</li></ul></section>
-<section id="faq" class="card"><h2>Frequently asked questions</h2>
-<h3>Is ClipForge free?</h3><p>Yes. This public version is free to use and does not ask for a payment card.</p>
-<h3>Which platforms are the clips for?</h3><p>The exported 9:16 MP4 files suit YouTube Shorts, Instagram Reels, TikTok and other vertical feeds.</p>
-<h3>How long does processing take?</h3><p>It depends on video length and server load. Keep this tab open and watch the status box; download links appear here when clips are ready.</p>
-<h3>Can I use any video?</h3><p>Only use content you own or have the rights and permission to edit and republish.</p></section>
 </main>
-<footer><p>ClipForge - free AI video clip maker.</p><p><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Use</a> | <a href="about.html">About</a></p></footer>
+<footer><div class="bigword">ClipForge</div><div class="footrow"><span>ClipForge — free AI video clip maker. Made for creators who publish.</span><span><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="about.html">About</a></span></div></footer>
+</div>
 <script>
 const API='https://clipforge-backend-pqnx.onrender.com';
-const $=id=>document.getElementById(id),st=$('status'),out=$('out');
-fetch(API+'/health').then(r=>r.json()).then(d=>{$('health').textContent='Engine status: '+(d.ok?'ok':'online')}).catch(()=>{$('health').textContent='Engine is waking up - your first job may take a minute.'});
-async function poll(id){for(let i=0;i<120;i++){await new Promise(r=>setTimeout(r,5000));let r=await fetch(API+'/jobs/'+id),j=await r.json();st.textContent='Job '+id+': '+j.status+(j.error?' - '+j.error:'');if(j.status==='done'){out.innerHTML='';(j.clips||[]).forEach((c,n)=>{let a=document.createElement('a');a.href=API+'/jobs/'+id+'/clips/'+(n+1);a.textContent='Download clip '+(n+1)+' (score '+(c.score??'')+') '+(c.text||'');a.style.display='block';out.appendChild(a)});return}if(j.status==='failed')return}st.textContent+=' Still processing - check again later with job ID '+id}
-$('go').onclick=async()=>{out.innerHTML='';st.textContent='Submitting... (free server may wake slowly)';try{let r;const f=$('file').files[0];if(f){let fd=new FormData();fd.append('file',f);fd.append('clips',$('clips').value);fd.append('hook',$('hook').value);fd.append('watermark',$('wm').value);r=await fetch(API+'/jobs/upload',{method:'POST',body:fd})}else{let u=$('url').value.trim();if(!u){st.textContent='Paste a video URL or choose a file first.';return}r=await fetch(API+'/jobs/url',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u,clips:+$('clips').value,hook:$('hook').value,watermark:$('wm').value})})}let j=await r.json();if(!r.ok)throw new Error(j.detail||r.status);st.textContent='Job created: '+j.id+' - '+j.status;poll(j.id)}catch(e){st.textContent='Error: '+e.message+' Try again in a minute if the free server was asleep.'}};
+const $=id=>document.getElementById(id),st=$('status'),out=$('out'),go=$('go'),bar=$('bar');
+/* decorative waveform + marquee */
+$('wave').innerHTML=Array.from({length:26},(_,i)=>'<i style="animation-delay:'+(i*0.07)+'s;animation-duration:'+(0.8+((i*37)%10)/14)+'s"></i>').join('');
+const words=['YouTube Shorts','Instagram Reels','TikTok','podcasts','livestreams','lessons','vlogs','interviews'];
+$('track').innerHTML=(words.concat(words)).map(w=>'<span>'+w+' <b>✦</b></span>').join('');
+/* scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* gentle hero parallax */
+const stage=$('stage');
+if(matchMedia('(pointer:fine)').matches){addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;stage.querySelectorAll('.phone').forEach((p,i)=>{p.style.translate=(x*(10+i*7))+'px '+(y*(8+i*6))+'px'})})}
+/* clips slider sync */
+const clips=$('clips'),range=$('clipsRange');
+range.oninput=()=>clips.value=range.value;clips.oninput=()=>range.value=Math.min(20,Math.max(1,clips.value||1));
+/* file dropzone */
+const file=$('file'),drop=$('drop'),fname=$('fname');
+const showFile=()=>{if(file.files[0])fname.textContent='🎬 '+file.files[0].name};
+file.onchange=showFile;
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>{if(e.dataTransfer.files.length){file.files=e.dataTransfer.files;showFile()}});
+/* backend: health, submit, poll (unchanged endpoints) */
+fetch(API+'/health').then(r=>r.json()).then(d=>{$('health').textContent='Engine status: '+(d.ok?'online — ready when you are':'online')}).catch(()=>{$('health').textContent='Engine is waking up — your first job may take a minute.'});
+function busy(on,label){go.disabled=on;bar.classList.toggle('on',on);go.innerHTML=label}
+async function poll(id){for(let i=0;i<120;i++){await new Promise(r=>setTimeout(r,5000));let r=await fetch(API+'/jobs/'+id),j=await r.json();st.textContent='Job '+id+': '+j.status+(j.error?' — '+j.error:'');if(j.status==='done'){busy(false,'✦&nbsp; Make more clips — free');out.innerHTML='';(j.clips||[]).forEach((c,n)=>{let a=document.createElement('a');a.className='clip';a.style.animationDelay=(n*0.09)+'s';a.href=API+'/jobs/'+id+'/clips/'+(n+1);let h=document.createElement('span');h.className='n';h.textContent='Clip '+(n+1)+(c.score!=null?' · score '+c.score:'');let t=document.createElement('span');t.className='t';t.textContent=c.text||'Your vertical clip is ready.';let d=document.createElement('span');d.className='d';d.textContent='Download MP4 ↓';a.append(h,t,d);out.appendChild(a)});if(!(j.clips||[]).length)st.textContent='Job done, but no clips were returned. Try a longer video with clear speech.';return}if(j.status==='failed'){busy(false,'✦&nbsp; Try again — free');return}}busy(false,'✦&nbsp; Make my clips — free');st.textContent+=' Still processing — check again later with job ID '+id}
+go.onclick=async()=>{out.innerHTML='';st.textContent='Submitting… (the free server may wake slowly)';busy(true,'Forging your clips…');try{let r;const f=file.files[0];if(f){let fd=new FormData();fd.append('file',f);fd.append('clips',clips.value);fd.append('hook',$('hook').value);fd.append('watermark',$('wm').value);r=await fetch(API+'/jobs/upload',{method:'POST',body:fd})}else{let u=$('url').value.trim();if(!u){st.textContent='Paste a video URL or choose a file first.';busy(false,'✦&nbsp; Make my clips — free');return}r=await fetch(API+'/jobs/url',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u,clips:+clips.value,hook:$('hook').value,watermark:$('wm').value})})}let j=await r.json();if(!r.ok)throw new Error(j.detail||r.status);st.textContent='Job created: '+j.id+' — '+j.status+'. Watching for your clips…';poll(j.id)}catch(e){busy(false,'✦&nbsp; Make my clips — free');st.textContent='Error: '+e.message+' Try again in a minute if the free server was asleep.'}};
 </script>
 </body></html>
