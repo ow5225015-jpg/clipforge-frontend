@@ -126,4 +126,16 @@
     document.head.appendChild(s);
   }
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+  window.CliporaAuth={
+    getUser:function(){return user;},
+    openSignIn:function(){if(!user)openModal();},
+    getAccessToken:function(){
+      if(!supabase)return Promise.resolve(null);
+      return supabase.auth.getSession().then(function(r){
+        var sess=r&&r.data?r.data.session:null;
+        session=sess;user=sess?sess.user:null;
+        return sess?sess.access_token:null;
+      });
+    }
+  };
 })();
