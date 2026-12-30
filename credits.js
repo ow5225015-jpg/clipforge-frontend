@@ -115,3 +115,6 @@
   document.addEventListener('clipora:auth',function(){setTimeout(check,800)});
   setTimeout(check,1400);setInterval(check,15000);
 })();
+
+/* Owner check via /me (normal CORS route) + force pill visible. */
+(function(){function c(){if(!window.CliporaCredits)return;window.CliporaCredits.authHeaders().then(function(h){if(!h.Authorization)return;return fetch('https://clipforge-backend-pqnx.onrender.com/api/credits/me',{headers:h}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.owner){var p=document.getElementById('clipora-credits');if(p){p.style.display='inline-flex';p.textContent='∞ Owner Pro';p.style.background='linear-gradient(92deg,#c6ff4a,#38e8ff)';p.style.color='#071018';p.style.fontWeight='950'}document.querySelectorAll('ins.adsbygoogle,[class*="promo" i]').forEach(function(el){el.style.display='none'});try{localStorage.setItem('clipora_owner_pro','1')}catch(e){}}})}).catch(function(){})}setTimeout(c,1800);setInterval(c,12000);document.addEventListener('clipora:auth',function(){setTimeout(c,900)});})();
