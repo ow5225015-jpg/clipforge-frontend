@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://clipforge-kzou.onrender.com/sitemap.xml

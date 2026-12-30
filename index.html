@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clipora AI - Free AI Video Clip Maker for Shorts, Reels and TikTok</title>
 <meta name="description" content="Clipora AI turns one long video into vertical 9:16 clips with burned-in captions. Paste a video URL or upload a file, choose clips, and download ready-to-post shorts for free.">
-<meta name="theme-color" content="#0a0a12"><link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="apple-touch-icon" href="/logo.svg">
+<meta name="theme-color" content="#0a0a12"><link rel="canonical" href="https://clipforge-kzou.onrender.com/"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:site_name" content="Clipora AI"><meta property="og:title" content="Clipora AI - Free AI Video Clip Maker"><meta property="og:description" content="Turn one long video into ready-to-post vertical clips with captions, hooks and a watermark."><meta property="og:url" content="https://clipforge-kzou.onrender.com/"><meta name="twitter:card" content="summary"><link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="apple-touch-icon" href="/logo.svg">
 <!-- Google AdSense: paste your AdSense verification / ads script here after approval. Add ads.txt with your publisher ID. -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7478733281861835" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,6 +109,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:44px 0 36px;posi
 @media(max-width:980px){.hero{grid-template-columns:1fr;padding-top:56px}.stage{max-width:560px;margin:auto;width:100%}.steps{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}nav .links{display:none}}
 @media(max-width:620px){.wrap{padding:0 18px}.stage{height:470px}.phone{width:178px}.p2{width:196px;left:29%}.p1{left:0}.panel{padding:26px 20px}.row{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.fc1{display:none}h1{font-size:47px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.logo{white-space:nowrap}.cta{white-space:nowrap}@media(max-width:980px){nav{flex-wrap:wrap;height:auto!important;padding:10px 14px;border-radius:22px}.links{display:flex!important;order:3;width:100%;overflow-x:auto;padding:4px 2px;gap:16px}.links a{white-space:nowrap}#authBtn{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}section{scroll-margin-top:160px}}
 </style>
 </head>
 <body>
@@ -170,7 +171,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:44px 0 36px;posi
 </div>
 <script>
 const API='https://clipforge-backend-pqnx.onrender.com';
-const $=id=>document.getElementById(id),st=$('status'),out=$('out'),go=$('go'),bar=$('bar');
+const $=id=>document.getElementById(id),errMsg=(j,s)=>{const d=j&&j.detail;if(Array.isArray(d))return d.map(x=>x.msg||x.message||JSON.stringify(x)).join('; ');if(d&&typeof d==='object')return d.msg||d.message||('Request failed ('+s+')');return d||('Request failed ('+s+')')},st=$('status'),out=$('out'),go=$('go'),bar=$('bar');
 /* decorative waveform + marquee */
 $('wave').innerHTML=Array.from({length:26},(_,i)=>'<i style="animation-delay:'+(i*0.07)+'s;animation-duration:'+(0.8+((i*37)%10)/14)+'s"></i>').join('');
 const words=['YouTube Shorts','Instagram Reels','TikTok','podcasts','livestreams','lessons','vlogs','interviews'];
@@ -183,7 +184,7 @@ const stage=$('stage');
 if(matchMedia('(pointer:fine)').matches){addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;stage.querySelectorAll('.phone').forEach((p,i)=>{p.style.translate=(x*(10+i*7))+'px '+(y*(8+i*6))+'px'})})}
 /* clips slider sync */
 const clips=$('clips'),range=$('clipsRange');
-range.oninput=()=>clips.value=range.value;clips.oninput=()=>range.value=Math.min(20,Math.max(1,clips.value||1));
+range.oninput=()=>clips.value=range.value;clips.oninput=()=>{const v=Math.min(20,Math.max(1,parseInt(clips.value)||1));range.value=v;if(clips.value!==''&&+clips.value!==v)clips.value=v};clips.onchange=()=>clips.value=range.value;
 /* file dropzone */
 const file=$('file'),drop=$('drop'),fname=$('fname');
 const showFile=()=>{if(file.files[0])fname.textContent='🎬 '+file.files[0].name};
@@ -195,6 +196,6 @@ drop.addEventListener('drop',e=>{if(e.dataTransfer.files.length){file.files=e.da
 let healthTries=0;function checkHealth(){fetch(API+'/health').then(r=>r.json()).then(d=>{$('health').textContent='Engine status: '+(d.ok?'online — ready when you are':'waking up…');if(!d.ok&&++healthTries<24)setTimeout(checkHealth,5000)}).catch(()=>{$('health').textContent='Engine status: waking up — your first job may take a minute.';if(++healthTries<24)setTimeout(checkHealth,5000)})}checkHealth();
 function busy(on,label){go.disabled=on;bar.classList.toggle('on',on);go.innerHTML=label}
 async function poll(id){for(let i=0;i<120;i++){await new Promise(r=>setTimeout(r,5000));let r=await fetch(API+'/jobs/'+id),j=await r.json();st.textContent='Job '+id+': '+j.status+(j.error?' — '+j.error:'');if(j.status==='done'){busy(false,'✦&nbsp; Make more clips — free');out.innerHTML='';(j.clips||[]).forEach((c,n)=>{let a=document.createElement('a');a.className='clip';a.style.animationDelay=(n*0.09)+'s';a.href=API+'/jobs/'+id+'/clips/'+(n+1);let h=document.createElement('span');h.className='n';h.textContent='Clip '+(n+1)+(c.score!=null?' · score '+c.score:'');let t=document.createElement('span');t.className='t';t.textContent=c.text||'Your vertical clip is ready.';let d=document.createElement('span');d.className='d';d.textContent='Download MP4 ↓';a.append(h,t,d);out.appendChild(a)});if(!(j.clips||[]).length)st.textContent='Job done, but no clips were returned. Try a longer video with clear speech.';return}if(j.status==='failed'){busy(false,'✦&nbsp; Try again — free');return}}busy(false,'✦&nbsp; Make my clips — free');st.textContent+=' Still processing — check again later with job ID '+id}
-go.onclick=async()=>{out.innerHTML='';st.textContent='Submitting… (the free server may wake slowly)';busy(true,'Forging your clips…');try{let r;const f=file.files[0];if(f){let fd=new FormData();fd.append('file',f);fd.append('clips',clips.value);fd.append('hook',$('hook').value);fd.append('watermark',$('wm').value);r=await fetch(API+'/jobs/upload',{method:'POST',body:fd})}else{let u=$('url').value.trim();if(!u){st.textContent='Paste a video URL or choose a file first.';busy(false,'✦&nbsp; Make my clips — free');return}r=await fetch(API+'/jobs/url',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u,clips:+clips.value,hook:$('hook').value,watermark:$('wm').value})})}let j=await r.json();if(!r.ok)throw new Error(j.detail||r.status);st.textContent='Job created: '+j.id+' — '+j.status+'. Watching for your clips…';poll(j.id)}catch(e){busy(false,'✦&nbsp; Make my clips — free');st.textContent='Error: '+e.message+' Try again in a minute if the free server was asleep.'}};
+go.onclick=async()=>{out.innerHTML='';st.textContent='Submitting… (the free server may wake slowly)';busy(true,'Forging your clips…');try{let r;const f=file.files[0];if(f){let fd=new FormData();fd.append('file',f);fd.append('clips',clips.value);fd.append('hook',$('hook').value);fd.append('watermark',$('wm').value);r=await fetch(API+'/jobs/upload',{method:'POST',body:fd})}else{let u=$('url').value.trim();if(!u){st.textContent='Paste a video URL or choose a file first.';busy(false,'✦&nbsp; Make my clips — free');return}r=await fetch(API+'/jobs/url',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u,clips:+clips.value,hook:$('hook').value,watermark:$('wm').value})})}let j=await r.json();if(!r.ok)throw new Error(errMsg(j,r.status));st.textContent='Job created: '+j.id+' — '+j.status+'. Watching for your clips…';poll(j.id)}catch(e){busy(false,'✦&nbsp; Make my clips — free');st.textContent='Error: '+e.message+' Try again in a minute if the free server was asleep.'}};
 </script>
 <script src="/auth.js" defer></script></body></html>
