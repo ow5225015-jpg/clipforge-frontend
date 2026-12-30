@@ -119,7 +119,7 @@
       supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
       supabase.auth.getSession().then(function(r){ user = r.data.session ? r.data.session.user : null; renderBtn(); notifyAuth(); });
       supabase.auth.onAuthStateChange(function(event, session){
-        user = session ? session.user : null; renderBtn();
+        user = session ? session.user : null; renderBtn(); notifyAuth();
         if (event==='PASSWORD_RECOVERY'){ mode='recovery'; openModal(); }
       });
     };
